@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICONICA - Relojes de Lujo</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Variables y Reset */
+        :root {
+            --primary-color: #1a1a2e; /* Azul Oscuro Profundo / Fondo */
+            --secondary-color: #e94560; /* Rojo/Rosa Brillante / Acento */
+            --text-light: #ffffff;
+            --text-dark: #333333;
+            --card-bg: #272c49;
+            --button-hover: #ff6a80;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            --whatsapp-color: #25D366;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            line-height: 1.6;
+            padding-bottom: 80px; /* Espacio para el botón flotante */
+        }
+
+        /* Contenedor Principal */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Encabezado */
+        header {
+            text-align: center;
+            padding: 40px 0;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        header h1 {
+            font-size: 3em;
+            color: var(--secondary-color);
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2em;
+            max-width: 600px;
+            margin: 0 auto;
+            color: #ccc;
+        }
+
+        /* Grid de Productos */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Tarjeta de Producto */
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
+        }
+
+        .product-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .product-info {
+            padding: 20px;
+            flex-grow: 1;
+        }
+
+        .product-info h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .product-info p {
+            font-size: 0.9em;
+            color: #d1d1d1;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            font-size: 2em;
+            font-weight: 700;
+            color: #ffe066; /* Dorado Suave para el precio */
+            margin-bottom: 20px;
+        }
+
+        .price span {
+            font-size: 0.6em;
+            font-weight: 400;
+            color: #d1d1d1;
+        }
+
+        /* Botón de Contacto */
+        .btn-whatsapp {
+            display: block;
+            width: 90%;
+            margin: 0 auto 15px auto;
+            padding: 12px 20px;
+            background-color: var(--whatsapp-color);
+            color: var(--text-light);
+            text-align: center;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #3fe97e;
+            transform: scale(1.02);
+        }
+
+        /* Pie de Página / Contacto */
+        footer {
+            background-color: #111122;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 50px;
+        }
+
+        footer h4 {
+            color: var(--secondary-color);
+            margin-bottom: 15px;
+        }
+
+        footer p {
+            margin: 5px 0;
+            font-size: 0.9em;
+        }
+
+        /* Icono Flotante de WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            width: 60px;
+            height: 60px;
+            bottom: 20px;
+            right: 20px;
+            background-color: var(--whatsapp-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            text-align: center;
+            font-size: 30px;
+            line-height: 60px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4);
+            z-index: 1000;
+            transition: transform 0.2s;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        /* Iconos (Simulación de Font Awesome) */
+        .icon::before {
+            font-family: Arial, sans-serif;
+            font-weight: 900;
+            padding-right: 8px;
+        }
+        .icon-phone::before { content: "📞"; }
+        .icon-mail::before { content: "📧"; }
+        .icon-whatsapp::before { content: "💬"; }
+        .icon-whatsapp-float::before { content: "💬"; }
+        .icon-star::before { content: "✨"; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1><span class="icon-star"></span> ICONICA Watches <span class="icon-star"></span></h1>
+            <p>Descubre la colección más exclusiva de relojes que combinan elegancia atemporal y un diseño moderno. Cada pieza es una declaración de estilo.</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <section class="product-grid">
+
+            <div class="product-card">
+                <img src="1000937954.jpg" alt="Reloj Clásico Esmeralda" class="product-image">
+                <div class="product-info">
+                    <h3>Classic Esmeralda</h3>
+                    <p>Un reloj de estilo clásico con una esfera verde esmeralda que evoca lujo y sofisticación. La ventana de fecha y los números romanos añaden un toque tradicional. Bisel y brazalete incrustados de diamantes de imitación.</p>
+                    <div class="price">40.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Classic%20Esmeralda%20(40.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="1000937957.jpg" alt="Reloj Cronógrafo Rojo" class="product-image">
+                <div class="product-info">
+                    <h3>Chrono Pasión</h3>
+                    <p>Potente cronógrafo con una esfera roja vibrante que irradia energía. Ideal para quienes buscan un accesorio llamativo y funcional. Mantiene el bisel y el brazalete con incrustaciones de lujo.</p>
+                    <div class="price">40.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Chrono%20Pasi%C3%B3n%20(40.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="1000937956.jpg" alt="Reloj Clásico Azul" class="product-image">
+                <div class="product-info">
+                    <h3>Classic Zafiro</h3>
+                    <p>La elegancia del azul noche en tu muñeca. Un diseño limpio y sofisticado con ventana de fecha, perfecto para cualquier ocasión formal o de negocios. Acabados de oro y diamantes de imitación.</p>
+                    <div class="price">40.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Classic%20Zafiro%20(40.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="1000937955.jpg" alt="Reloj Cronógrafo Verde" class="product-image">
+                <div class="product-info">
+                    <h3>Chrono Bosque</h3>
+                    <p>Un cronógrafo deportivo con una distintiva esfera verde oscuro. Combina la funcionalidad de los sub-diales con el lujo de su correa y bisel enjoyados. Ideal para el caballero moderno.</p>
+                    <div class="price">40.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Chrono%20Bosque%20(40.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="1000937959.jpg" alt="Reloj Cronógrafo Blanco I" class="product-image">
+                <div class="product-info">
+                    <h3>Chrono Polar</h3>
+                    <p>Máxima luminosidad y claridad con su esfera blanca plateada. Este modelo cronógrafo es versátil y se adapta a cualquier vestimenta, ofreciendo una apariencia de alto contraste y gran impacto visual.</p>
+                    <div class="price">42.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Chrono%20Polar%20(42.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img src="1000937958.jpg" alt="Reloj Cronógrafo Blanco II" class="product-image">
+                <div class="product-info">
+                    <h3>Chrono Brillante</h3>
+                    <p>Similar al Polar, pero con un enfoque en la brillantez del metal. Un cronógrafo de lujo, ideal para destacar en la noche. El dial blanco resalta las manecillas doradas.</p>
+                    <div class="price">42.900 <span>(Precio Ficticio)</span></div>
+                    <a href="https://wa.me/573108364629?text=Hola,%20estoy%20interesado%20en%20el%20reloj%20Chrono%20Brillante%20(42.900)." target="_blank" class="btn-whatsapp icon-whatsapp">Comprar por WhatsApp</a>
+                </div>
+            </div>
+
+        </section>
+    </div>
+
+    <a href="https://wa.me/573108364629?text=Hola,%20quisiera%20m%C3%A1s%20informaci%C3%B3n%20sobre%20sus%20relojes." class="whatsapp-float icon-whatsapp-float" target="_blank"></a>
+
+    <footer>
+        <div class="container">
+            <h4>Contáctanos para tu pedido</h4>
+            <p><span class="icon-phone"></span> Teléfono/WhatsApp: <strong>310 836 4629</strong> (Haga clic en el botón de abajo)</p>
+            <p><span class="icon-mail"></span> Email: <strong>brayanmz1095@gmail.com</strong></p>
+        </div>
+    </footer>
+
+</body>
+</html>
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(233, 69, 96, 0.4);
+        }
+
